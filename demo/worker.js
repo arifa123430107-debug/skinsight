@@ -185,9 +185,6 @@ async function init() {
 
   console.log('[worker] memuat model TFLite…');
   const t1 = performance.now();
-  modelMy = await tflite.loadTFLiteModel('models/model_efb3_fp16.tflite');
-  modelTm = await tflite.loadTFLiteModel('models/model_tm_fp16.tflite');
-  console.log('[worker] model siap dalam', ((performance.now() - t1) / 1000).toFixed(1), 'dtx');
 
   if (USE_CUSTOM_MODEL) {
     modelMy = await tflite.loadTFLiteModel('models/model_efb3_fp16.tflite');

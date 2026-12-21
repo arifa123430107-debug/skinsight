@@ -62,6 +62,12 @@ function init() {
   els.progressBar = $('#progressBar');
   els.vpEmpty = $('#vpEmpty');
   els.annotImg = $('#annotatedImg');
+  // Klik gambar anotasi -> perbesar (lightbox), seperti di halaman utama proyek
+  const lb = $('#lightbox');
+  const lbi = lb.querySelector('img');
+  els.annotImg.addEventListener('click', () => { lbi.src = els.annotImg.src; lb.classList.add('on'); });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
   els.startBtn.addEventListener('click', startCamera);
   els.captureBtn.addEventListener('click', capture);
@@ -208,6 +214,12 @@ function drawPreview(box) {
     els.canvas.width = vw;
     els.canvas.height = vh;
   }
+  els.ctx.clearRect(0, 0, vw, vh);              // ← baru
+  if (box) {                                    // ← baru (4 baris)
+    els.ctx.strokeStyle = 'rgb(180,80,200)';
+    els.ctx.lineWidth = 2;
+    els.ctx.strokeRect(box.x, box.y, box.w, box.h);
+  }
 }
 
 /** Kembali ke kamera langsung setelah hasil anotasi ditampilkan. */
@@ -333,8 +345,10 @@ async function capture() {
     }
 
     renderResult(result, box, full);
+    state.frozen = true;
     showProgress('', 0);
-    setStatus('Analisis selesai.');
+    setStatus('Analisis selesai. Tekan "Ambil Ulang" untuk kembali ke kamera.');
+    if (IS_MOBILE) els.resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     console.error('[demo] capture gagal:', err);
     showProgress('', 0);
@@ -393,26 +407,18 @@ function renderResult(result, box, sourceCanvas) {
   els.resultPanel.hidden = false;
   els.emptyState.hidden = true;
 
-  // Badge confidence
-  const maxScore = Math.max(...Object.values(result.combinedScores));
-  const [confText, confBars] = confidenceLabel(maxScore);
-  els.confidenceEl.innerHTML =
-    '<span class="conf-bars">' + confBars + '</span><b>' + confText + '</b>';
-
-  // Kartu 9 kondisi
+  // Kartu 9 kondisi (sama seperti aplikasi desktop: persen + tingkat keparahan)
   els.conditionsEl.innerHTML = result.allResults.map(([name, score]) => {
     const rgb = CONDITION_COLOR_RGB[name] || [120, 120, 120];
     const hex = '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
     const sev = severityLabel(score);
     const pct = Math.min(100, Math.round(score * 100));
-    const modelPct = (result.avgPred[CLASS_NAMES.indexOf(name)] * 100).toFixed(1);
     return '' +
       '<div class="cond" style="--c:' + hex + '">' +
         '<div class="cond-head"><span class="dot"></span><b>' + cap(name) + '</b>' +
         '<span class="sev">' + sev + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="cond-foot"><span>' + pct + '%</span>' +
-        '<span>model ' + modelPct + '%</span></div>' +
+        '<div class="cond-foot"><span>' + pct + '%</span></div>' +
       '</div>';
   }).join('');
 
@@ -535,7 +541,7 @@ function drawAnnotated(sourceCanvas, box, annotationResults) {
 
       ctx.fillStyle = hex;
       ctx.font = '600 12px "DM Sans", sans-serif';
-      ctx.fillText(zone.label, cx - ax, cy - ay - 3);
+      ctx.fillText(cap(name), cx - ax, cy - ay - 3);
     }
   }
 
@@ -548,6 +554,7 @@ function drawAnnotated(sourceCanvas, box, annotationResults) {
     const hex = '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
     const label = cap(name) + ' ' + (score * 100).toFixed(0) + '%';
     const w = ctx.measureText(label).width + 14;
+    if (offset > 0 && f.x + offset + w > els.canvas.width - 4) { row++; offset = 0; }
     const bx = f.x + offset;
     const by = f.y + f.h + 24 + row * 26;
 
