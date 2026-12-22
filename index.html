@@ -139,7 +139,7 @@ nav a.on{background:var(--rose);color:#fff}
 <div class="badges">
 <span class="badge">Python</span><span class="badge">PyQt5</span><span class="badge">TensorFlow Lite</span><span class="badge">Ensemble Deep Learning</span><span class="badge">rPPG</span>
 </div>
-<a class="btn" href="demo/index.html">Coba demo web</a><a class="btn alt" href="#fitur">Lihat fitur</a>
+<a class="btn" href="demo/index.html">Coba demo web</a><a class="btn alt" href="https://github.com/arifa123430107-debug/skinsight" target="_blank" rel="noopener">Lihat repositori GitHub ↗</a>
 </div>
 <div class="shot"><img src="assets/dashboard.png" alt="Dashboard SkinSight"></div>
 </header>
@@ -273,15 +273,29 @@ graph LR
 
 <section id="masalah"><div class="wrap">
 <h2>Troubleshooting</h2>
+<h3>Aplikasi desktop</h3>
 <details open><summary>Aplikasi tidak mau terbuka di sebagian komputer</summary>
 <div><p><b>Penyebab:</b> TensorFlow versi penuh memerlukan instruksi AVX pada CPU, dan sebagian komputer tidak memilikinya.</p>
 <p><b>Solusi:</b> model dikonversi ke TFLite, build dibuat dengan mode onedir, dan modul berat dimuat saat dibutuhkan.</p></div></details>
 <details><summary>Kamera tidak terdeteksi</summary>
-<div><p><span class="isi">Penyebab: Kamera tidak terhubung atau tidak didukung oleh sistem.</span></p>
-<p><span class="isi">Solusi: Pastikan kamera terhubung dengan benar dan kompatibel dengan sistem operasi.</span></p></div></details>
+<div><p><b>Penyebab:</b> Kamera tidak terhubung atau tidak dikenali oleh sistem.</p>
+<p><b>Solusi:</b> Periksa sambungan kamera dan coba buka aplikasi Kamera di Windows. Setelah kamera berfungsi, tutup aplikasi tersebut dan buka kembali SkinSight.</p></div></details>
 <details><summary>Email gagal terkirim</summary>
-<div><p><span class="isi">Penyebab: Masalah koneksi internet atau sandi aplikasi Gmail yang salah.</span></p>
-<p><span class="isi">Solusi: Periksa koneksi internet dan pastikan sandi aplikasi Gmail Anda benar.</span></p></div></details>
+<div><p><b>Penyebab:</b> Koneksi internet terputus atau sandi aplikasi Gmail salah.</p>
+<p><b>Solusi:</b> Periksa koneksi internet dan pastikan sandi aplikasi Gmail yang digunakan sudah benar.</p></div></details>
+<h3 style="margin-top:32px">Demo web</h3>
+<details><summary>Tombol “Aktifkan Kamera” belum bisa ditekan</summary>
+<div><p><b>Penyebab:</b> Demo masih memuat model. Saat pertama kali dibuka, proses ini bisa memakan waktu 1–2 menit.</p>
+<p><b>Solusi:</b> Tunggu hingga status berubah menjadi “Siap”. Jika muncul pesan “Gagal memuat”, periksa koneksi internet lalu muat ulang halaman.</p></div></details>
+<details><summary>Browser menolak akses kamera</summary>
+<div><p><b>Penyebab:</b> Izin kamera diblokir atau halaman dibuka melalui koneksi yang tidak mendukung akses kamera.</p>
+<p><b>Solusi:</b> Buka <a href="demo/index.html">demo web</a> melalui HTTPS. Izinkan akses kamera di pengaturan situs, muat ulang halaman, lalu tekan “Aktifkan Kamera”.</p></div></details>
+<details><summary>Wajah tidak terdeteksi</summary>
+<div><p><b>Penyebab:</b> Wajah kurang terang, sebagian wajah berada di luar bingkai, atau ada lebih dari satu wajah di depan kamera.</p>
+<p><b>Solusi:</b> Pastikan hanya satu wajah terlihat utuh di tengah bingkai. Gunakan cahaya dari depan, lalu tekan “Capture &amp; Analisis” lagi.</p></div></details>
+<details><summary>Muncul pesan “Confidence terlalu rendah”</summary>
+<div><p><b>Penyebab:</b> Wajah sudah terdeteksi, tetapi tingkat keyakinan model belum cukup untuk menampilkan hasil.</p>
+<p><b>Solusi:</b> Dekatkan wajah ke kamera tanpa memotong bagian dahi atau dagu. Cari tempat yang lebih terang, lalu ulangi pengambilan foto.</p></div></details>
 </div></section>
 
 <section id="visual"><div class="wrap">
@@ -303,26 +317,29 @@ graph LR
 
 <section id="repo"><div class="wrap">
 <h2>Struktur repositori</h2>
-<p class="lead">Repositori ini disusun agar dokumentasi, data, kode, desain, dan prosedur kerja mudah ditemukan.</p>
+<p class="lead">Diagram ini menjelaskan fungsi setiap folder dalam pengembangan dan dokumentasi SkinSight.</p>
 <pre>skinsight/
 ├── index.html        halaman dokumentasi ini
-├── README.md         ringkasan proyek dan cara menjalankan
-├── docs/             dokumentasi teknis dan laporan
+├── README.md         pengantar proyek
+├── docs/             laporan dan dokumen teknis
 ├── data/             deskripsi dataset dan hasil evaluasi
-├── src/              kode sumber aplikasi
-├── demo/             versi demo web (inferensi di browser)
-├── design/           mockup antarmuka dan diagram arsitektur
-├── procedures/       prosedur kerja dan pengujian
-└── assets/           screenshot dan video</pre>
+├── src/              kode sumber aplikasi desktop
+├── demo/             demo analisis wajah di browser
+├── design/           rancangan antarmuka dan diagram arsitektur
+├── procedures/       prosedur kerja dan pengujian aplikasi
+├── assets/           gambar untuk dokumentasi
+└── .vscode/          konfigurasi Visual Studio Code</pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Folder</th><th>Isi</th></tr></thead>
 <tbody>
-<tr><td>docs</td><td><span class="isi">7 dokumen pendukung, meliputi BMSeries dan informasi teknis aplikasi</span></td></tr>
-<tr><td>data</td><td>Deskripsi 9 kategori, jumlah gambar, tabel evaluasi</td></tr>
-<tr><td>src</td><td><span class="isi">3 file python mencakup training model, evaluasi, dan deployment</span></td></tr>
-<tr><td>demo</td><td><span class="isi">Versi demo web: analisis kulit wajah langsung di browser, seluruh inferensi berjalan di sisi klien</span></td></tr>
-<tr><td>design</td><td>Mockup UI dan diagram arsitektur</td></tr>
-<tr><td>procedures</td><td>Prosedur pengembangan dan pengujian real-time</td></tr>
+<tr><td>docs</td><td>9 dokumen dan README.md. Dokumen mencakup BM100–BM500, draf paten, draf manuskrip, logbook, dan dokumentasi teknis.</td></tr>
+<tr><td>data</td><td>Mendokumentasikan sembilan kategori kondisi kulit, jumlah gambar per kategori, dan hasil evaluasi model.</td></tr>
+<tr><td>src</td><td>Mengelola kode sumber aplikasi desktop, mulai dari pengambilan foto hingga analisis wajah dan penyajian hasil.</td></tr>
+<tr><td>demo</td><td>Halaman demo, kode JavaScript, dua model TFLite, detektor wajah, pustaka, skrip bantu, dan panduan menjalankan demo.</td></tr>
+<tr><td>design</td><td>Menyimpan rancangan antarmuka serta diagram arsitektur yang menggambarkan hubungan antarbagian aplikasi.</td></tr>
+<tr><td>procedures</td><td>Mendokumentasikan tahapan pengembangan dan langkah pengujian fitur kamera, analisis wajah, serta pengiriman laporan.</td></tr>
+<tr><td>assets</td><td>Logo, empat tangkapan layar aplikasi, matriks kebingungan, dua gambar pratinjau, dan README.md.</td></tr>
+<tr><td>.vscode</td><td>launch.json untuk membuka halaman proyek dan settings.json untuk pengaturan editor.</td></tr>
 </tbody></table></div>
 </div></section>
 

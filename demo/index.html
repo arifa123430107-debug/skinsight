@@ -25,8 +25,15 @@ header.top{border-bottom:1px solid var(--line);background:var(--white)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:1.15rem;color:var(--rose);text-decoration:none}
 .brand img{height:32px;width:auto}
-.back{font-size:.92rem;color:var(--mute);text-decoration:none}
-.back:hover{color:var(--rose-d)}
+.top nav{display:flex;align-items:center;gap:24px;font-size:.92rem;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--rose-d)}
+.top nav .github{padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--rose-d);background:var(--petal)}
+.top nav .github:hover{background:var(--blush)}
+@media(max-width:480px){
+  header.top .wrap{gap:8px;justify-content:center}
+  .top nav{width:100%;justify-content:space-between;gap:8px}
+}
 
 .intro{padding:40px 0 8px}
 .intro p{color:var(--mute);max-width:60ch;margin:0 0 14px}
@@ -95,9 +102,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <body>
 
 <header class="top">
-  <div class="wrap" style="max-width:760px">
+  <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="Logo SkinSight">SkinSight</a>
-    <a class="back" href="../index.html">← Kembali ke halaman proyek</a>
+    <nav aria-label="Navigasi proyek">
+      <a href="../index.html">← Halaman proyek</a>
+      <a class="github" href="https://github.com/arifa123430107-debug/skinsight" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
   </div>
 </header>
 
